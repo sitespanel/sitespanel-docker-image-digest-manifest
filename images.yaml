@@ -40,6 +40,29 @@ contracts:
       - command: id ols
         contains: ["uid=991(ols)"]
     record_php_extensions: true
+  # Caddy as a site's origin and reverse proxy (source sitespanel/caddy-docker; REQ-0191, ADR-0133). The modules the stack relies on: the
+  # Souin page cache, the Coraza WAF, rate limiting, IP blocking, Brotli and the Cloudflare DNS provider; the licence texts of Caddy and of every
+  # module built in. Checked against ghcr.io/sitespanel/caddy:2.11.9 on 2026-11-27 (docker run, read only), licence paths from the next build.
+  caddy: &caddy_contract
+    paths: [/usr/bin/caddy, /usr/bin/setfacl, /usr/share/licenses/caddy-image/github.com/caddyserver/caddy/v2/LICENSE]
+    outputs:
+      - command: caddy list-modules
+        contains: [http.handlers.cache, http.handlers.waf, http.handlers.rate_limit, http.handlers.defender, http.encoders.br, dns.providers.cloudflare]
+  # FrankenPHP, which runs PHP itself (source sitespanel/frankenphp-docker; REQ-0191, ADR-0133): the same shell tools and PHP extensions as the
+  # PHP-FPM image, its PHP, cache and WAF modules, and the licence texts of FrankenPHP, Caddy, the modules and PHP. Checked against
+  # ghcr.io/sitespanel/frankenphp 8.3, 8.4 and 8.5 (-trixie) on 2026-11-27, licence paths from the next build.
+  frankenphp: &frankenphp_contract
+    paths: [/usr/local/bin/frankenphp, /usr/local/bin/php, /usr/local/bin/composer, /usr/local/bin/wp, /usr/bin/node, /usr/bin/mariadb, /usr/bin/setfacl,
+            /usr/share/licenses/frankenphp-image/github.com/dunglas/frankenphp/LICENSE,
+            /usr/share/licenses/frankenphp-image/github.com/caddyserver/caddy/v2/LICENSE,
+            /usr/share/licenses/frankenphp-image/php/LICENSE]
+    outputs:
+      - command: php -m
+        contains: [mysqli, pdo_mysql, curl, dom, exif, fileinfo, hash, igbinary, imagick, intl, json, mbstring, openssl,
+                   pcre, xml, zip, gd, sodium, iconv, SimpleXML, xmlreader, zlib, bcmath, filter, redis, apcu, Zend OPcache]
+      - command: frankenphp list-modules
+        contains: [frankenphp, http.handlers.php, http.handlers.cache, http.handlers.waf]
+    record_php_extensions: true
   node_run_contract_22: &node_run_contract_22
     paths: [/usr/local/bin/node, /usr/local/bin/npm]
     outputs:
@@ -162,6 +185,11 @@ images:
   # Not pinned by digest until the founder's pipeline has built, scanned and published it (ADR-0035). 8.3 and 8.5 follow the same Dockerfile (PHP_MM).
   # Built by sitespanel/openlitespeed-docker (GitHub Actions) and published to ghcr.io/sitespanel/openlitespeed (panel ADR-0067).
   - {name: openlitespeed, version: "8.4", repository: ghcr.io/sitespanel/openlitespeed, tag: "8.4", first_party: true, contract: *openlitespeed_84_contract}
+  # Built by sitespanel/caddy-docker and sitespanel/frankenphp-docker (GitHub Actions) and published to ghcr.io/sitespanel (REQ-0191, TASK-0584).
+  - {name: caddy, version: "2.11.9", repository: ghcr.io/sitespanel/caddy, tag: "2.11.9", first_party: true, contract: *caddy_contract}
+  - {name: frankenphp, version: "8.3", repository: ghcr.io/sitespanel/frankenphp, tag: 8.3-trixie, first_party: true, contract: *frankenphp_contract}
+  - {name: frankenphp, version: "8.4", repository: ghcr.io/sitespanel/frankenphp, tag: 8.4-trixie, first_party: true, contract: *frankenphp_contract}
+  - {name: frankenphp, version: "8.5", repository: ghcr.io/sitespanel/frankenphp, tag: 8.5-trixie, first_party: true, contract: *frankenphp_contract}
   - {name: php-cli, version: "8.3", repository: ghcr.io/sitespanel/php, tag: 8.3-cli-trixie, first_party: true, contract: *php_contract}
   - {name: php-cli, version: "8.4", repository: ghcr.io/sitespanel/php, tag: 8.4-cli-trixie, first_party: true, contract: *php_contract}
   - {name: php-cli, version: "8.5", repository: ghcr.io/sitespanel/php, tag: 8.5-cli-trixie, first_party: true, contract: *php_contract}

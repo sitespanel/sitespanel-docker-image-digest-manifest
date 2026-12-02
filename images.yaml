@@ -190,6 +190,12 @@ images:
   # OpenSearch is the search engine Magento Open Source 2.4.9 needs beside the site: the publisher's own image,
   # Apache-2.0, never rebuilt, run as a container on the site's server. Tag 3.9.0 read on Docker Hub 2026-10-30 (updated 2026-10-26).
   - {name: opensearch, version: "3.9.0", repository: opensearchproject/opensearch, tag: "3.9.0"}
+  # The bot challenge of a site's strict bot mode and the image converter of its image optimisation (panel TASK-0356, agent TASK-0066,
+  # container-stack.md "Bot protection and image optimisation at the edge"): the publishers' own images on ghcr.io, never rebuilt, run only
+  # while the site's switch is on and reached only from the site's edge. Anubis is MIT (TecharoHQ/anubis); imgproxy is Apache-2.0, the
+  # open-source edition (imgproxy/imgproxy). Tags read on ghcr.io 2026-12-02 (v1.28.2 released 2026-10-23, v4.0.26 released 2026-11-30).
+  - {name: anubis, version: "1.28.2", repository: ghcr.io/techarohq/anubis, tag: "v1.28.2"}
+  - {name: imgproxy, version: "4.0.26", repository: ghcr.io/imgproxy/imgproxy, tag: "v4.0.26"}
   # rclone runs the backups: the publisher's own image, MIT, never rebuilt. The agent runs it only as a
   # throwaway container with no capabilities and a read-only root; the scripts need sh, gzip, tar and sha256sum.
   - name: rclone

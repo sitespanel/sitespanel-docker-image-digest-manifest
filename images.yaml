@@ -196,6 +196,9 @@ images:
   # open-source edition (imgproxy/imgproxy). Tags read on ghcr.io 2026-12-02 (v1.28.2 released 2026-10-23, v4.0.26 released 2026-11-30).
   - {name: anubis, version: "1.28.2", repository: ghcr.io/techarohq/anubis, tag: "v1.28.2"}
   - {name: imgproxy, version: "4.0.26", repository: ghcr.io/imgproxy/imgproxy, tag: "v4.0.26"}
+  # Mattermost Team Edition (panel TASK-0423): the publisher's own image, MIT, never rebuilt, run as the site's own container. The 12.1 tag was read on
+  # Docker Hub 2026-12-22 (pushed 2026-12-17); its image supports PostgreSQL 11 or newer (docs.mattermost.com, deploy-containers, read 2026-12-22).
+  - {name: mattermost, version: "12", repository: mattermost/mattermost-team-edition, tag: "12.1"}
   # rclone runs the backups: the publisher's own image, MIT, never rebuilt. The agent runs it only as a
   # throwaway container with no capabilities and a read-only root; the scripts need sh, gzip, tar and sha256sum.
   - name: rclone

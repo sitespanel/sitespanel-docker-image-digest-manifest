@@ -199,6 +199,9 @@ images:
   # Mattermost Team Edition (panel TASK-0423): the publisher's own image, MIT, never rebuilt, run as the site's own container. The 12.1 tag was read on
   # Docker Hub 2026-12-22 (pushed 2026-12-17); its image supports PostgreSQL 11 or newer (docs.mattermost.com, deploy-containers, read 2026-12-22).
   - {name: mattermost, version: "12", repository: mattermost/mattermost-team-edition, tag: "12.1"}
+  # Ghost 6 (panel TASK-0275): the publisher's own image (Docker Hub library/ghost), MIT, never rebuilt, run as the site's own container. The tag 6 (Debian)
+  # was read on Docker Hub 2026-12-22 (6.85.0, pushed 2026-12-19).
+  - {name: ghost, version: "6", repository: library/ghost, tag: "6"}
   # rclone runs the backups: the publisher's own image, MIT, never rebuilt. The agent runs it only as a
   # throwaway container with no capabilities and a read-only root; the scripts need sh, gzip, tar and sha256sum.
   - name: rclone

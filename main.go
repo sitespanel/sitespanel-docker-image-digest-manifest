@@ -272,7 +272,8 @@ func keygen(pubPath string, out *os.File) error {
 	if _, err := os.Stat(pubPath); err == nil {
 		return fmt.Errorf("%s exists; a new key goes through the rollover", pubPath)
 	}
-	pub, priv, err := minisign.GenerateKey(rand.Reader)
+	// Ed25519, not the SLH-DSA default of minisign 0.4: the README tells readers to verify with the minisign command, which reads Ed25519 keys.
+	pub, priv, err := minisign.GenerateEdDSAKey(rand.Reader)
 	if err != nil {
 		return err
 	}

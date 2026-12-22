@@ -121,6 +121,36 @@ contracts:
     outputs:
       - command: python3 -c "import sys;print(sys.version_info[1])"
         contains: ["14"]
+  ruby_run_contract_33: &ruby_run_contract_33
+    paths: [/usr/local/bin/ruby, /usr/local/bin/bundle]
+    outputs:
+      - command: ruby -e 'print RUBY_VERSION.split(".")[0..1].join(".")'
+        contains: ["3.3"]
+  ruby_build_contract_33: &ruby_build_contract_33
+    paths: [/usr/local/bin/ruby, /usr/local/bin/bundle, /usr/bin/git, /usr/bin/gcc, /usr/bin/make]
+    outputs:
+      - command: ruby -e 'print RUBY_VERSION.split(".")[0..1].join(".")'
+        contains: ["3.3"]
+  ruby_run_contract_34: &ruby_run_contract_34
+    paths: [/usr/local/bin/ruby, /usr/local/bin/bundle]
+    outputs:
+      - command: ruby -e 'print RUBY_VERSION.split(".")[0..1].join(".")'
+        contains: ["3.4"]
+  ruby_build_contract_34: &ruby_build_contract_34
+    paths: [/usr/local/bin/ruby, /usr/local/bin/bundle, /usr/bin/git, /usr/bin/gcc, /usr/bin/make]
+    outputs:
+      - command: ruby -e 'print RUBY_VERSION.split(".")[0..1].join(".")'
+        contains: ["3.4"]
+  ruby_run_contract_40: &ruby_run_contract_40
+    paths: [/usr/local/bin/ruby, /usr/local/bin/bundle]
+    outputs:
+      - command: ruby -e 'print RUBY_VERSION.split(".")[0..1].join(".")'
+        contains: ["4.0"]
+  ruby_build_contract_40: &ruby_build_contract_40
+    paths: [/usr/local/bin/ruby, /usr/local/bin/bundle, /usr/bin/git, /usr/bin/gcc, /usr/bin/make]
+    outputs:
+      - command: ruby -e 'print RUBY_VERSION.split(".")[0..1].join(".")'
+        contains: ["4.0"]
   git_ssh_contract: &git_ssh_contract
     paths: [/usr/bin/git, /usr/bin/ssh, /usr/bin/ssh-keyscan]
     outputs:
@@ -256,6 +286,12 @@ images:
   - {name: python-build, version: "3.12", repository: library/python, tag: 3.12-trixie, support_ends: "2028-10", support_source: "devguide.python.org/versions (scheduled), read 2026-10-30", contract: *python_build_contract_312}
   - {name: python-build, version: "3.13", repository: library/python, tag: 3.13-trixie, support_ends: "2029-10", support_source: "devguide.python.org/versions (scheduled), read 2026-10-30", contract: *python_build_contract_313}
   - {name: python-build, version: "3.14", repository: library/python, tag: 3.14-trixie, support_ends: "2030-10", support_source: "devguide.python.org/versions (scheduled), read 2026-10-30", contract: *python_build_contract_314}
+  - {name: ruby, version: "3.3", repository: library/ruby, tag: 3.3-slim-trixie, support_ends: "2027-03-31", support_source: "endoflife.date/api/ruby.json, Docker Hub tag pushed 2026-12-19, read 2026-12-22", contract: *ruby_run_contract_33}
+  - {name: ruby, version: "3.4", repository: library/ruby, tag: 3.4-slim-trixie, support_ends: "2028-03-31", support_source: "endoflife.date/api/ruby.json, Docker Hub tag pushed 2026-12-19, read 2026-12-22", contract: *ruby_run_contract_34}
+  - {name: ruby, version: "4.0", repository: library/ruby, tag: 4.0-slim-trixie, support_ends: "2029-03-31", support_source: "endoflife.date/api/ruby.json, Docker Hub tag pushed 2026-12-19, read 2026-12-22", contract: *ruby_run_contract_40}
+  - {name: ruby-build, version: "3.3", repository: library/ruby, tag: 3.3-trixie, support_ends: "2027-03-31", support_source: "endoflife.date/api/ruby.json, Docker Hub tag pushed 2026-12-19, read 2026-12-22", contract: *ruby_build_contract_33}
+  - {name: ruby-build, version: "3.4", repository: library/ruby, tag: 3.4-trixie, support_ends: "2028-03-31", support_source: "endoflife.date/api/ruby.json, Docker Hub tag pushed 2026-12-19, read 2026-12-22", contract: *ruby_build_contract_34}
+  - {name: ruby-build, version: "4.0", repository: library/ruby, tag: 4.0-trixie, support_ends: "2029-03-31", support_source: "endoflife.date/api/ruby.json, Docker Hub tag pushed 2026-12-19, read 2026-12-22", contract: *ruby_build_contract_40}
   # The clone step for customers' private repositories over SSH (2026-10-30): a community image, `alpine/git`
   # (maintained by ozbillwang, github.com/alpine-docker/git; not a Docker Official or Verified Publisher image as far as the
   # Hub page says), so it enters only when its digest passes the scan and this contract.

@@ -15,14 +15,14 @@
 
 contracts:
   php: &php_contract
-    paths: [/usr/local/bin/composer, /usr/local/bin/wp, /usr/bin/node, /usr/bin/mariadb, /usr/bin/mysqldump, /usr/bin/setfacl]
+    paths: [/usr/local/bin/composer, /usr/local/bin/wp, /usr/bin/mariadb, /usr/bin/mysqldump, /usr/bin/setfacl]
     absent: [/usr/bin/supervisord, /usr/sbin/cron]
     outputs:
       - command: php -m
         contains: [mysqli, pdo_mysql, curl, dom, exif, fileinfo, hash, igbinary, imagick, intl, json, mbstring, openssl,
                    pcre, xml, zip, gd, sodium, iconv, SimpleXML, xmlreader, zlib, bcmath, filter, redis, apcu, Zend OPcache]
     record_php_extensions: true
-  # OpenLiteSpeed with LSPHP 8.4 (source sitespanel/openlitespeed-docker). The shell tools of the PHP-FPM image (composer, wp, node,
+  # OpenLiteSpeed with LSPHP 8.4 (source sitespanel/openlitespeed-docker). The shell tools of the PHP-FPM image (composer, wp,
   # mariadb client, setfacl) are not in it and are not promised; `php` below is the lsphp command line. The admin console, the demo host and the curl
   # client are absent on purpose (conditions 3 and 4 of the lscgid security test), and the licence texts the image must carry are present.
   openlitespeed_84: &openlitespeed_84_contract

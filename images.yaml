@@ -16,7 +16,7 @@
 contracts:
   php: &php_contract
     paths: [/usr/local/bin/composer, /usr/local/bin/wp, /usr/bin/mariadb, /usr/bin/mysqldump, /usr/bin/setfacl]
-    absent: [/usr/bin/supervisord, /usr/sbin/cron]
+    absent: [/usr/bin/supervisord, /usr/sbin/cron, /usr/bin/node]
     outputs:
       - command: php -m
         contains: [mysqli, pdo_mysql, curl, dom, exif, fileinfo, hash, igbinary, imagick, intl, json, mbstring, openssl,

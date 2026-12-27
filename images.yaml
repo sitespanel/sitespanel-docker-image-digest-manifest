@@ -22,6 +22,17 @@ contracts:
         contains: [mysqli, pdo_mysql, curl, dom, exif, fileinfo, hash, igbinary, imagick, intl, json, mbstring, openssl,
                    pcre, xml, zip, gd, sodium, iconv, SimpleXML, xmlreader, zlib, bcmath, filter, redis, apcu, Zend OPcache]
     record_php_extensions: true
+  # FrankenPHP: the PHP tools of the PHP-FPM image, and the modules the origin's Caddyfile uses.
+  frankenphp: &frankenphp_contract
+    paths: [/usr/local/bin/frankenphp, /usr/local/bin/composer, /usr/local/bin/wp, /usr/bin/mariadb, /usr/bin/mysqldump, /usr/bin/setfacl]
+    absent: [/usr/bin/node]
+    outputs:
+      - command: php -m
+        contains: [mysqli, pdo_mysql, curl, dom, exif, fileinfo, hash, igbinary, imagick, intl, json, mbstring, openssl,
+                   pcre, xml, zip, gd, sodium, iconv, SimpleXML, xmlreader, zlib, bcmath, filter, redis, apcu, Zend OPcache]
+      - command: frankenphp list-modules
+        contains: [http.handlers.php, http.handlers.waf, http.handlers.cache]
+    record_php_extensions: true
   # OpenLiteSpeed with LSPHP 8.4 (source sitespanel/openlitespeed-docker). The shell tools of the PHP-FPM image (composer, wp,
   # mariadb client, setfacl) are not in it and are not promised; `php` below is the lsphp command line. The admin console, the demo host and the curl
   # client are absent on purpose (conditions 3 and 4 of the lscgid security test), and the licence texts the image must carry are present.
@@ -159,9 +170,9 @@ contracts:
 
 images:
   - name: nginx
-    version: "1.30.7"
+    version: "1.30.9"
     repository: ghcr.io/sitespanel/nginx
-    tag: "1.30.7"
+    tag: "1.30.9"
     first_party: true
     contract:
       paths:
@@ -195,9 +206,9 @@ images:
   - {name: php-cli, version: "8.5", repository: ghcr.io/sitespanel/php, tag: 8.5-cli-trixie, first_party: true, contract: *php_contract}
 
   - name: apache
-    version: "2.4.69"
+    version: "2.4.72"
     repository: ghcr.io/sitespanel/apache
-    tag: 2.4.69-origin
+    tag: 2.4.72-origin
     first_party: true
     contract:
       paths: [/usr/bin/setfacl]
@@ -246,12 +257,28 @@ images:
   # phpMyAdmin is off the list (2026-10-27): its bundled Twig has unfixed critical CVEs; Adminer replaces it.
   # Adminer: the official adminer image plus Alpine security updates, source sitespanel/adminer-docker.
   - name: adminer
-    version: "6.1.2"
+    version: "6.3.4"
     repository: ghcr.io/sitespanel/adminer
-    tag: "6.1.2"
+    tag: "6.3.4"
     first_party: true
     contract:
       paths: [/licenses/adminer-LICENSE, /var/www/html/index.php]
+  # Caddy as a site's origin (source sitespanel/caddy-docker), and FrankenPHP (source sitespanel/frankenphp-docker), which replaces both the origin
+  # and PHP-FPM, so it is listed by the PHP version it embeds. FrankenPHP has no pecl_http: with it a configuration reload crashes.
+  - name: caddy
+    version: "2.11.9"
+    repository: ghcr.io/sitespanel/caddy
+    tag: "2.11.9"
+    first_party: true
+    contract:
+      outputs:
+        - command: caddy version
+          contains: [v2.11.9]
+        - command: caddy list-modules
+          contains: [http.handlers.waf, http.handlers.cache, http.handlers.rate_limit, http.handlers.encode]
+  - {name: frankenphp, version: "8.3", repository: ghcr.io/sitespanel/frankenphp, tag: 8.3-trixie, first_party: true, contract: *frankenphp_contract}
+  - {name: frankenphp, version: "8.4", repository: ghcr.io/sitespanel/frankenphp, tag: 8.4-trixie, first_party: true, contract: *frankenphp_contract}
+  - {name: frankenphp, version: "8.5", repository: ghcr.io/sitespanel/frankenphp, tag: 8.5-trixie, first_party: true, contract: *frankenphp_contract}
   # The malware scanner: ClamAV and Linux Malware Detect with no signatures inside, source sitespanel/malware-scan-docker.
   # The agent runs clamscan with the signatures the panel's mirror serves; the panel host runs `mirror` once a day. The name is what the panel and the
   # agent look up ("malware-scan").

@@ -283,9 +283,9 @@ images:
   # The agent runs clamscan with the signatures the panel's mirror serves; the panel host runs `mirror` once a day. The name is what the panel and the
   # agent look up ("malware-scan").
   - name: malware-scan
-    version: "1.0.0"
+    version: "1.0.2"
     repository: ghcr.io/sitespanel/malware-scan
-    tag: "1.0.0"
+    tag: "1.0.2"
     first_party: true
     contract:
       paths: [/usr/bin/clamscan, /usr/local/sbin/maldet, /usr/local/bin/cvd, /usr/local/bin/mirror, /licenses/clamav-copyright, /licenses/linux-malware-detect-COPYING.GPL]

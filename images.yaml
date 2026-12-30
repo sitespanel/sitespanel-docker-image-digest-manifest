@@ -217,7 +217,7 @@ images:
           contains: [proxy_fcgi_module, remoteip_module, rewrite_module, headers_module, mpm_event_module]
 
   # MariaDB 11.8 left the list on 2026-10-28; on 2026-11-10 it came back with 11.4, for the application lines that list them and
-  # not 12.3 (Magento 2.4.8 and 2.4.7, Nextcloud 34 and 33). New sites still get 12.3. Tags read on Docker Hub 2026-11-10.
+  # not 12.3 (Magento 2.4.8 and 2.4.7). New sites still get 12.3. Tags read on Docker Hub 2026-11-10.
   - {name: mariadb, version: "12.3", repository: library/mariadb, tag: 12.3-noble}
   - {name: mariadb, version: "11.8", repository: library/mariadb, tag: 11.8-noble}
   - {name: mariadb, version: "11.4", repository: library/mariadb, tag: 11.4-noble}
@@ -237,9 +237,6 @@ images:
   # open-source edition (imgproxy/imgproxy). Tags read on ghcr.io 2026-12-02 (v1.28.2 released 2026-10-23, v4.0.26 released 2026-11-30).
   - {name: anubis, version: "1.28.2", repository: ghcr.io/techarohq/anubis, tag: "v1.28.2"}
   - {name: imgproxy, version: "4.0.26", repository: ghcr.io/imgproxy/imgproxy, tag: "v4.0.26"}
-  # Mattermost Team Edition (panel TASK-0423): the publisher's own image, MIT, never rebuilt, run as the site's own container. The 12.1 tag was read on
-  # Docker Hub 2026-12-22 (pushed 2026-12-17); its image supports PostgreSQL 11 or newer (docs.mattermost.com, deploy-containers, read 2026-12-22).
-  - {name: mattermost, version: "12", repository: mattermost/mattermost-team-edition, tag: "12.1"}
   # Ghost 6 (panel TASK-0275): the publisher's own image (Docker Hub library/ghost), MIT, never rebuilt, run as the site's own container. The tag 6 (Debian)
   # was read on Docker Hub 2026-12-22 (6.85.0, pushed 2026-12-19).
   - {name: ghost, version: "6", repository: library/ghost, tag: "6"}
